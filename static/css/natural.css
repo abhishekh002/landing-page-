@@ -186,3 +186,7 @@ summary::after { color: #829a79; }
   .row .btn { text-align: center; }
   .cta .row .btn { width: 100%; }
 }
+
+/* Keep the attendance preview in the same soft sage palette as the page. */
+.hero .frame { border-color: rgba(255, 254, 250, .9); background: #dbe6d5; box-shadow: 0 24px 56px rgba(45, 67, 51, .13); }
+.attendance-art { filter: saturate(.9); }
