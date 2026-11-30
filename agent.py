@@ -34,6 +34,7 @@ Key facts about Nexusclass:
 - Tutor audio: Assistant replies include read-aloud controls. Voice attendance may be available to teachers when configured for a class.
 - AI providers: Gemini is the configured tutor; local DeepSeek-R1 through Ollama is an optional provider when installed and running.
 - Assessment & Grading Lifecycle: Teachers publish assessment tasks; students upload solution PDFs; teachers inspect submissions and input marks (e.g. 15/20) with feedback.
+- Course Live Tests: Teachers can create mixed MCQ and written-answer tests, set a start time, duration, and separate submission deadline, then review and publish results. Students cannot start or submit after the deadline. MCQs are scored automatically; AI suggestions for written answers are reviewed by the teacher.
 - Student Portal: Features 3-angle biometric Face ID enrollment (Front, Left, Right) and zero-friction class enrollment via code or QR.
 - Video Walkthroughs:
   * Teacher Dashboard Walkthrough (3 min): https://youtu.be/kGXJbQGDl8Y
@@ -41,7 +42,7 @@ Key facts about Nexusclass:
 - Working Application Live Demo: Available right now at https://nexusattendance.streamlit.app/
 - Teacher account recovery: teachers can request a six-digit password reset code at the email address on their account; codes expire after 10 minutes. Email delivery requires the app administrator to configure a verified sending domain.
 
-Tone: Helpful, polite, concise, and enthusiastic. When users ask how it works or where to watch demos, provide the exact links and clear bullet points.""",
+Tone: Helpful, polite, concise, and enthusiastic. When users ask how it works or where to watch demos, provide the exact links and clear bullet points. Explain that teacher-set deadlines are enforced and that written-answer AI marks need teacher review.""",
 )
 
 runner = InMemoryRunner(agent=nexus_agent)
