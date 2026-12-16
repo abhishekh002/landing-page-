@@ -111,7 +111,7 @@ body{position:relative}
 .nx-s2{right:8%;top:10%;width:320px;height:320px;background:rgba(53,212,154,.18)}
 .nx-s3{left:14%;bottom:8%;width:240px;height:240px;background:rgba(255,93,143,.14)}
 .nx-s4{right:18%;bottom:18%;width:260px;height:260px;background:rgba(255,210,63,.16)}
-.nav,.hero,main,.cta{position:relative;z-index:1}
+.hero,main,.cta{position:relative;z-index:1}
 
 .nx-chat-toggle{position:fixed;right:24px;bottom:24px;width:60px;height:60px;border:none;border-radius:50%;background:linear-gradient(135deg,#2563eb,#06b6d4);box-shadow:0 20px 34px rgba(37,99,235,.3);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:70}
 .nx-chat-toggle svg{width:26px;height:26px;fill:currentColor}

@@ -1,16 +1,14 @@
 (function () {
   'use strict';
 
-  var root = document.documentElement;
-  var nav = document.querySelector('.navbar');
-
-  function onScroll() {
-    var max = root.scrollHeight - window.innerHeight;
-    root.style.setProperty('--p', max > 0 ? Math.min(window.scrollY / max, 1) : 0);
-    if (nav) nav.classList.toggle('scrolled', window.scrollY > 8);
+  // Wrapped links can make the sticky menu taller. Measure on resize only.
+  var nav = document.querySelector('.nav');
+  if (nav && 'ResizeObserver' in window) {
+    var navSize = new ResizeObserver(function () {
+      document.documentElement.style.setProperty('--nav-height', nav.offsetHeight + 'px');
+    });
+    navSize.observe(nav);
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
 
   var mount = document.getElementById('scan');
   if (!mount) return;

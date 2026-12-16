@@ -40,7 +40,9 @@
   color-scheme: dark;
 }
 
-html { scroll-padding-top: 82px; }
+html {
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + max(82px, var(--nav-height, 0px)));
+}
 body {
   background:
     radial-gradient(ellipse at 12% 8%, rgba(211, 224, 202, .48), transparent 34rem),
@@ -57,15 +59,59 @@ h1, h2, h3, summary {
 }
 
 .nav {
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  background: var(--bg);
   color: var(--ink);
   border-bottom: 1px solid var(--line);
   gap: clamp(12px, 2.1vw, 25px);
-  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 18px rgba(24, 46, 32, .06);
 }
 .nav .logo { font-family: "Lora", Georgia, serif; font-size: 1.28rem; }
-.nav a.l { opacity: .8; }
-.nav a.l:hover { color: var(--sun); opacity: 1; }
+.nav a.l { opacity: .94; }
+.nav a.l:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-color: var(--sun);
+  text-underline-offset: .25em;
+}
+.nav a:focus-visible { opacity: 1; outline-color: var(--ink); }
+
+/* Blur only the backdrop. The links stay in the normal paint and hit-test order. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .nav {
+    --nav-frost: blur(7px) saturate(112%);
+    background-color: color-mix(in srgb, var(--bg) 72%, transparent);
+    background-image: linear-gradient(168deg,
+      color-mix(in srgb, var(--card) 30%, transparent), transparent 48%,
+      color-mix(in srgb, var(--cobalt) 16%, transparent));
+    border-bottom-color: color-mix(in srgb, var(--ink) 13%, transparent);
+    box-shadow: inset 0 1px rgba(255, 255, 255, .25),
+                inset 0 -1px rgba(255, 255, 255, .18),
+                0 4px 18px rgba(24, 46, 32, .06);
+    -webkit-backdrop-filter: var(--nav-frost);
+    backdrop-filter: var(--nav-frost);
+  }
+}
+
+@supports (backdrop-filter: blur(1px) url("#nav-lens")) {
+  @media (prefers-reduced-motion: no-preference) and (update: fast) {
+    .nav { backdrop-filter: var(--nav-frost) url("#nav-lens"); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav .btn:hover { transform: none; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .nav {
+    background: var(--bg);
+    border-bottom-color: var(--line);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .nav a.l { opacity: 1; }
+}
 
 .hero {
   position: relative;
