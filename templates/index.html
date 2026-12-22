@@ -1,38 +1,36 @@
-<!DOCTYPE html><html lang="en"><head>
+﻿<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080F1F">
-  <title>Nexusclass — A clearer picture of every class</title>
-  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
-  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/logo.png') }}">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Nexusclass - A clearer picture of every class</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style data-stitch-css-vh="d249b06f3ec6db3f===
+  <style data-stitch-css-vh="ce0fd57db479dddb===
     :root {
-      --nx-bg: #080F1F;
-      --nx-bg-secondary: #111F38;
-      --nx-elevated: #172943;
-      --nx-card: rgba(35, 60, 91, 0.78);
-      --nx-card-solid: #233C5B;
-      --nx-card-elevated: #314C6B;
-      --nx-input: #111F38;
-      --nx-border: rgba(82, 100, 123, 0.62);
-      --nx-border-strong: rgba(169, 216, 245, 0.45);
-      --nx-text: #F4FAFF;
-      --nx-muted: #C4D7EA;
-      --nx-accent: #A9D8F5;
-      --nx-accent-hover: #75BCEB;
-      --nx-accent-ink: #080F1F;
-      --nx-frost: #DCEEFF;
-      --nx-violet: #75BCEB;
-      --nx-success: #5AD7A5;
+      --nx-bg: #FFFFFF;
+      --nx-bg-secondary: #F4F4F5;
+      --nx-elevated: #FAFAFA;
+      --nx-card: rgba(255, 255, 255, 0.94);
+      --nx-card-solid: #FFFFFF;
+      --nx-card-elevated: #FAFAFA;
+      --nx-input: #F4F4F5;
+      --nx-border: #E4E4E7;
+      --nx-border-strong: #D4D4D8;
+      --nx-text: #09090B;
+      --nx-muted: #52525B;
+      --nx-accent: #09090B;
+      --nx-accent-hover: #27272A;
+      --nx-accent-ink: #FFFFFF;
+      --nx-frost: #F4F4F5;
+      --nx-violet: #09090B;
+      --nx-success: #09090B;
       --nx-radius: 16px;
       --nx-radius-sm: 10px;
       --nx-max-w: 1140px;
-      --nx-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --nx-font-body: 'Geist', system-ui, -apple-system, sans-serif;
+      --nx-font-display: &#39;Plus Jakarta Sans&#39;, system-ui, -apple-system, sans-serif;
+      --nx-font-body: &#39;Geist&#39;, system-ui, -apple-system, sans-serif;
     }
 
     *, *::before, *::after {
@@ -51,8 +49,8 @@
       font-family: var(--nx-font-body);
       background-color: var(--nx-bg);
       background-image:
-        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(117, 188, 235, 0.14), transparent 65%),
-        radial-gradient(circle at 85% 28%, rgba(169, 216, 245, 0.06), transparent 45%);
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(9, 9, 11, 0.04), transparent 65%),
+        radial-gradient(circle at 85% 28%, rgba(9, 9, 11, 0.02), transparent 45%);
       color: var(--nx-text);
       line-height: 1.6;
       overflow-x: hidden;
@@ -184,7 +182,7 @@
     .nx-btn-primary:hover,
     .nx-btn-primary:focus-visible {
       background-color: var(--nx-accent-hover);
-      box-shadow: 0 0 18px rgba(117, 188, 235, 0.34);
+      box-shadow: 0 8px 20px rgba(9, 9, 11, 0.16);
       transform: translateY(-1px);
     }
 
@@ -197,8 +195,8 @@
     .nx-btn-secondary:hover,
     .nx-btn-secondary:focus-visible {
       background-color: var(--nx-card-elevated);
-      border-color: rgba(169, 216, 245, 0.58);
-      box-shadow: 0 0 14px rgba(117, 188, 235, 0.22);
+      border-color: #09090B;
+      box-shadow: 0 6px 16px rgba(9, 9, 11, 0.08);
     }
 
     .nx-hamburger {
@@ -276,7 +274,7 @@
       border: 1px solid var(--nx-border);
       border-radius: var(--nx-radius);
       padding: 24px;
-      box-shadow: 0 12px 30px rgba(8, 15, 31, 0.48), inset 0 1px 0 rgba(220, 238, 255, 0.08);
+      box-shadow: 0 8px 24px rgba(9, 9, 11, 0.05);
       transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
                   background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -284,9 +282,9 @@
     }
 
     .nx-card:hover {
-      border-color: var(--nx-border-strong);
+      border-color: #18181B;
       background-color: var(--nx-card-elevated);
-      box-shadow: 0 16px 36px rgba(8, 15, 31, 0.60), 0 0 0 1px rgba(169, 216, 245, 0.18), inset 0 1px 0 rgba(220, 238, 255, 0.14);
+      box-shadow: 0 14px 32px rgba(9, 9, 11, 0.09);
       transform: translateY(-2px);
     }
 
@@ -359,9 +357,9 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--nx-success);
-      background-color: rgba(90, 215, 165, 0.12);
-      border: 1px solid rgba(90, 215, 165, 0.25);
+      color: var(--nx-text);
+      background-color: var(--nx-input);
+      border: 1px solid var(--nx-border-strong);
       padding: 4px 10px;
       border-radius: 999px;
     }
@@ -520,6 +518,23 @@
       color: var(--nx-muted);
     }
 
+    .nx-bento-media {
+      flex: 1;
+      min-height: 180px;
+      border-radius: var(--nx-radius-sm);
+      border: 1px solid var(--nx-border);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background-color: var(--nx-input);
+    }
+
+    .nx-bento-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
     /* Video Guides */
     .nx-tabs-row {
       display: inline-flex;
@@ -542,7 +557,7 @@
       transition: background-color 150ms ease, color 150ms ease;
     }
 
-    .nx-tab-btn[aria-selected="true"] {
+    .nx-tab-btn[aria-selected=&#34;true&#34;] {
       background-color: var(--nx-accent);
       color: var(--nx-accent-ink);
     }
@@ -843,23 +858,23 @@
     }
   ">
     :root {
-      --nx-bg: #080F1F;
-      --nx-bg-secondary: #111F38;
-      --nx-elevated: #172943;
-      --nx-card: rgba(35, 60, 91, 0.78);
-      --nx-card-solid: #233C5B;
-      --nx-card-elevated: #314C6B;
-      --nx-input: #111F38;
-      --nx-border: rgba(82, 100, 123, 0.62);
-      --nx-border-strong: rgba(169, 216, 245, 0.45);
-      --nx-text: #F4FAFF;
-      --nx-muted: #C4D7EA;
-      --nx-accent: #A9D8F5;
-      --nx-accent-hover: #75BCEB;
-      --nx-accent-ink: #080F1F;
-      --nx-frost: #DCEEFF;
-      --nx-violet: #75BCEB;
-      --nx-success: #5AD7A5;
+      --nx-bg: #FFFFFF;
+      --nx-bg-secondary: #F4F4F5;
+      --nx-elevated: #FAFAFA;
+      --nx-card: rgba(255, 255, 255, 0.94);
+      --nx-card-solid: #FFFFFF;
+      --nx-card-elevated: #FAFAFA;
+      --nx-input: #F4F4F5;
+      --nx-border: #E4E4E7;
+      --nx-border-strong: #D4D4D8;
+      --nx-text: #09090B;
+      --nx-muted: #52525B;
+      --nx-accent: #09090B;
+      --nx-accent-hover: #27272A;
+      --nx-accent-ink: #FFFFFF;
+      --nx-frost: #F4F4F5;
+      --nx-violet: #09090B;
+      --nx-success: #09090B;
       --nx-radius: 16px;
       --nx-radius-sm: 10px;
       --nx-max-w: 1140px;
@@ -883,8 +898,8 @@
       font-family: var(--nx-font-body);
       background-color: var(--nx-bg);
       background-image:
-        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(117, 188, 235, 0.14), transparent 65%),
-        radial-gradient(circle at 85% 28%, rgba(169, 216, 245, 0.06), transparent 45%);
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(9, 9, 11, 0.04), transparent 65%),
+        radial-gradient(circle at 85% 28%, rgba(9, 9, 11, 0.02), transparent 45%);
       color: var(--nx-text);
       line-height: 1.6;
       overflow-x: hidden;
@@ -1016,7 +1031,7 @@
     .nx-btn-primary:hover,
     .nx-btn-primary:focus-visible {
       background-color: var(--nx-accent-hover);
-      box-shadow: 0 0 18px rgba(117, 188, 235, 0.34);
+      box-shadow: 0 8px 20px rgba(9, 9, 11, 0.16);
       transform: translateY(-1px);
     }
 
@@ -1029,8 +1044,8 @@
     .nx-btn-secondary:hover,
     .nx-btn-secondary:focus-visible {
       background-color: var(--nx-card-elevated);
-      border-color: rgba(169, 216, 245, 0.58);
-      box-shadow: 0 0 14px rgba(117, 188, 235, 0.22);
+      border-color: #09090B;
+      box-shadow: 0 6px 16px rgba(9, 9, 11, 0.08);
     }
 
     .nx-hamburger {
@@ -1108,7 +1123,7 @@
       border: 1px solid var(--nx-border);
       border-radius: var(--nx-radius);
       padding: 24px;
-      box-shadow: 0 12px 30px rgba(8, 15, 31, 0.48), inset 0 1px 0 rgba(220, 238, 255, 0.08);
+      box-shadow: 0 8px 24px rgba(9, 9, 11, 0.05);
       transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
                   background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -1116,9 +1131,9 @@
     }
 
     .nx-card:hover {
-      border-color: var(--nx-border-strong);
+      border-color: #18181B;
       background-color: var(--nx-card-elevated);
-      box-shadow: 0 16px 36px rgba(8, 15, 31, 0.60), 0 0 0 1px rgba(169, 216, 245, 0.18), inset 0 1px 0 rgba(220, 238, 255, 0.14);
+      box-shadow: 0 14px 32px rgba(9, 9, 11, 0.09);
       transform: translateY(-2px);
     }
 
@@ -1191,9 +1206,9 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--nx-success);
-      background-color: rgba(90, 215, 165, 0.12);
-      border: 1px solid rgba(90, 215, 165, 0.25);
+      color: var(--nx-text);
+      background-color: var(--nx-input);
+      border: 1px solid var(--nx-border-strong);
       padding: 4px 10px;
       border-radius: 999px;
     }
@@ -1350,6 +1365,23 @@
       padding: 14px;
       font-size: 13px;
       color: var(--nx-muted);
+    }
+
+    .nx-bento-media {
+      flex: 1;
+      min-height: 180px;
+      border-radius: var(--nx-radius-sm);
+      border: 1px solid var(--nx-border);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background-color: var(--nx-input);
+    }
+
+    .nx-bento-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
     }
 
     /* Video Guides */
@@ -1674,16 +1706,28 @@
       }
     }
 
+    .nx-bento-media {
+      flex: none;
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+
+    .nx-bento-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     .nx-guide-video {
-      position: relative;
-      display: block;
+      min-width: 0;
       overflow: hidden;
       padding: 0;
+      aspect-ratio: 16 / 9;
     }
 
     .nx-guide-video iframe {
-      position: absolute;
-      inset: 0;
+      display: block;
       width: 100%;
       height: 100%;
       border: 0;
@@ -1711,7 +1755,7 @@
       </nav>
 
       <div class="nx-nav-actions">
-        <a href="https://nexusattendance.streamlit.app/" class="nx-btn nx-btn-primary" target="_blank" rel="noopener noreferrer">Open live app</a>
+        <a href="https://nexusattendance.streamlit.app/" target="_blank" rel="noopener noreferrer" class="nx-btn nx-btn-primary">Open live app</a>
         <button type="button" class="nx-hamburger" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
           <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
@@ -1727,7 +1771,7 @@
         <li><a href="#faq">FAQ</a></li>
         <li><a href="https://abhishekh002.github.io/System-documentation/" target="_blank" rel="noopener noreferrer">System docs</a></li>
       </ul>
-      <a href="https://nexusattendance.streamlit.app/" class="nx-btn nx-btn-primary" style="width: 100%;" target="_blank" rel="noopener noreferrer">Open live app</a>
+      <a href="https://nexusattendance.streamlit.app/" target="_blank" rel="noopener noreferrer" class="nx-btn nx-btn-primary" style="width: 100%;">Open live app</a>
     </div>
   </header>
 
@@ -1741,7 +1785,7 @@
             Capture three classroom angles, merge overlapping detections into a single roster, and run live tests and AI study support in one calm workspace.
           </p>
           <div class="nx-hero-actions">
-            <a href="https://nexusattendance.streamlit.app/" class="nx-btn nx-btn-primary" target="_blank" rel="noopener noreferrer">Open live app</a>
+            <a href="https://nexusattendance.streamlit.app/" target="_blank" rel="noopener noreferrer" class="nx-btn nx-btn-primary">Open live app</a>
             <a href="#how" class="nx-btn nx-btn-secondary">See how it works</a>
           </div>
         </div>
@@ -1788,7 +1832,7 @@
       <div class="nx-container">
         <div class="nx-video-wrap">
           <div class="nx-video-frame">
-            <video id="promoVideo" src="{{ url_for('static', filename='video/nexusclass-hero-loop.mp4') }}" autoplay muted loop playsinline controls aria-label="Nexusclass animated overview"></video>
+            <video id="promoVideo" src="{{ url_for('static', filename='video/nexusclass-hero-voice-v2.mp4') }}" autoplay playsinline controls preload="metadata" aria-label="Nexusclass product walkthrough with voiceover"></video>
           </div>
         </div>
       </div>
@@ -1852,7 +1896,10 @@
                 Combine Left, Center, and Right classroom captures into a single deduplicated roster with teacher confirmation.
               </p>
             </div>
-            <div class="nx-bento-preview">Left 12 · Center 14 · Right 8 → Merged class roster</div>
+            <div class="nx-bento-media">
+              <img src="{{ url_for('static', filename='img/attendance-overlap.svg') }}" alt="Three-angle classroom attendance capture overview">
+            </div>
+            <div class="nx-bento-preview">Left 12 Â· Center 14 Â· Right 8 â†’ Merged class roster</div>
           </article>
 
           <article class="nx-card nx-bento-md nx-bento-card">
@@ -1862,26 +1909,36 @@
                 Launch timed classroom checks with QR join codes, live question delivery, and instant submission review.
               </p>
             </div>
-            <div class="nx-bento-preview">QR join · Active timer · Instant submission status</div>
+            <div class="nx-bento-media">
+              <img src="{{ url_for('static', filename='img/live-test-preview.svg') }}" alt="Live classroom test on tablet and smartphone">
+            </div>
+            <div class="nx-bento-preview">QR join Â· Active timer Â· Instant submission status</div>
           </article>
 
           <article class="nx-card nx-bento-lg nx-bento-card">
             <div>
               <h3 class="nx-card-title">AI Learning Studio</h3>
               <p class="nx-card-body" style="margin-top: 8px;">
-                Four focused modes—Understand, Notes, Plan, and Practice—paired with document upload and recall flashcards.
+                Four focused modesâ€”Understand, Notes, Plan, and Practiceâ€”paired with document upload and recall flashcards.
               </p>
             </div>
-            <div class="nx-bento-preview">Understand · Notes · Plan · Practice · Recall flashcard</div>
+            <div class="nx-bento-media">
+              <img src="{{ url_for('static', filename='img/learning-studio-preview.svg') }}" alt="AI Learning Studio workspace with flashcards and laptop">
+            </div>
+            <div class="nx-bento-preview">Understand Â· Notes Â· Plan Â· Practice Â· Recall flashcard</div>
           </article>
 
-          <article class="nx-card nx-bento-sm nx-bento-card">
+          <article class="nx-card nx-bento-md nx-bento-card">
             <div>
               <h3 class="nx-card-title">QR session check-in</h3>
               <p class="nx-card-body" style="margin-top: 8px;">
                 Generate a session QR code so students join the active room or test in seconds.
               </p>
             </div>
+            <div class="nx-bento-media">
+              <img src="{{ url_for('static', filename='img/qr-checkin-preview.svg') }}" alt="QR session check-in on smartphone">
+            </div>
+            <div class="nx-bento-preview">Instant QR code Â· One-tap room entry</div>
           </article>
 
           <article class="nx-card nx-bento-sm nx-bento-card">
@@ -2068,8 +2125,8 @@
             Launch the live application for attendance capture, live tests, and AI Learning Studio.
           </p>
           <div class="nx-hero-actions">
-            <a href="https://nexusattendance.streamlit.app/" class="nx-btn nx-btn-primary" target="_blank" rel="noopener noreferrer">Open live app</a>
-            <a href="https://abhishekh002.github.io/System-documentation/" class="nx-btn nx-btn-secondary" target="_blank" rel="noopener noreferrer">System docs</a>
+            <a href="https://nexusattendance.streamlit.app/" target="_blank" rel="noopener noreferrer" class="nx-btn nx-btn-primary">Open live app</a>
+            <a href="https://abhishekh002.github.io/System-documentation/" target="_blank" rel="noopener noreferrer" class="nx-btn nx-btn-secondary">System docs</a>
           </div>
         </div>
       </div>
@@ -2079,7 +2136,7 @@
   <footer id="docs" class="nx-footer">
     <div class="nx-container nx-footer-inner">
       <div>
-        <strong>Nexusclass</strong> · Classroom attendance, live tests, and AI Learning Studio
+        <strong>Nexusclass</strong> Â· Classroom attendance, live tests, and AI Learning Studio
       </div>
       <div class="nx-tech-list" aria-label="Tech stack">
         <span class="nx-tech-pill">Flask</span>
