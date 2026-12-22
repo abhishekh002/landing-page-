@@ -1,12 +1,12 @@
+import mimetypes
 import os
 
 from flask import Flask, render_template, request, jsonify
-from dotenv import load_dotenv
-
-load_dotenv()
 
 from agent import ask_sync
 
+# Some Windows Python installations omit WebP from their MIME database.
+mimetypes.add_type("image/webp", ".webp")
 app = Flask(__name__)
 
 @app.route('/')
