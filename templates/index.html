@@ -1732,6 +1732,30 @@
       height: 100%;
       border: 0;
     }
+
+    .nx-video-sound {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      background: rgba(9, 9, 11, 0.82);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .nx-video-sound:hover,
+    .nx-video-sound:focus-visible {
+      background: #09090b;
+    }
   </style>
 </head>
 <body>
@@ -1832,7 +1856,11 @@
       <div class="nx-container">
         <div class="nx-video-wrap">
           <div class="nx-video-frame">
-            <video id="promoVideo" src="{{ url_for('static', filename='video/nexusclass-hero-voice-v2.mp4') }}" autoplay playsinline controls preload="metadata" aria-label="Nexusclass product walkthrough with voiceover"></video>
+            <video id="promoVideo" src="{{ url_for('static', filename='video/nexusclass-hero-voice-v2.mp4') }}" autoplay muted playsinline controls preload="metadata" aria-label="Nexusclass product walkthrough with voiceover"></video>
+            <button type="button" id="videoSoundButton" class="nx-video-sound" aria-controls="promoVideo">
+              <span class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+              Enable sound
+            </button>
           </div>
         </div>
       </div>
@@ -2172,9 +2200,31 @@
       // Respect reduced motion for promo video
       const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const promoVideo = document.getElementById('promoVideo');
+      const videoSoundButton = document.getElementById('videoSoundButton');
       if (promoVideo && prefersReducedMotion) {
         promoVideo.removeAttribute('autoplay');
         promoVideo.pause();
+      }
+      if (promoVideo && videoSoundButton) {
+        videoSoundButton.addEventListener('click', async function () {
+          promoVideo.muted = false;
+          promoVideo.volume = 1;
+          try {
+            await promoVideo.play();
+            videoSoundButton.hidden = true;
+          } catch (error) {
+            promoVideo.muted = true;
+            if (error instanceof DOMException && error.name === 'NotAllowedError') {
+              videoSoundButton.textContent = 'Allow playback or use video controls';
+              return;
+            }
+            console.error('Unable to enable video audio.', error);
+            videoSoundButton.textContent = 'Unable to enable sound; use video controls';
+          }
+        });
+        promoVideo.addEventListener('volumechange', function () {
+          if (!promoVideo.muted) videoSoundButton.hidden = true;
+        });
       }
 
       // Accessible mobile menu
