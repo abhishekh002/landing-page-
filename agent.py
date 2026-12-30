@@ -38,7 +38,11 @@ when relevant. Teacher-set deadlines are enforced and teachers review written-an
 
 
 def ask_sync(message: str, history=()) -> str:
-    key = os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
+    key = (
+        os.getenv("NEXUS_HELP_API_KEY")
+        or os.getenv("GOOGLE_API_KEY")
+        or os.getenv("GEMINI_API_KEY")
+    )
     if not key:
         raise RuntimeError("Chat is not configured")
 

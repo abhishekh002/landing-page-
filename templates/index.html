@@ -1483,6 +1483,30 @@
         if (event.key === 'Escape') setChatOpen(false);
       });
 
+      // Only used if the live request fails. Keep these hints out of AI history.
+      function savedGuide(question) {
+        const text = question.toLowerCase();
+        if (/\b(cheat\w*|chaet\w*|bypass)\b/.test(text))
+          return 'Use only the resources your teacher allows. For revision, choose Practice in AI Studio before the test.';
+        if (/\b(telegram|alerts?|notifications?)\b/.test(text))
+          return 'Open Telegram Alerts in Student Space or Teacher Space. Choose Connect Telegram, then Open Telegram. Tap Start within five minutes and wait for confirmation.';
+        if (/\b(password|reset code)\b/.test(text))
+          return 'Use the password reset option on the teacher sign-in screen. Enter the code from your registered inbox in the app. Never share it in chat.';
+        if (/\b(videos?|walkthroughs?|tutorials?)\b/.test(text))
+          return 'Open Video guides on this page and choose the teacher or student walkthrough.';
+        if (/\b(attendance|roll call)\b/.test(text))
+          return 'Students can check Enrolled Subjects. Teachers can open Take Attendance, choose a subject, add photos, run face analysis and review the results before saving.';
+        if (/\b(tests?|exams?)\b/.test(text))
+          return /\b(creat\w*|publish\w*|generat\w*|schedule\w*|teacher)\b/.test(text)
+            ? 'Open Live Tests in Teacher Space and choose Create standalone test. Upload your syllabus or notes, add the topics and generate questions for review.'
+            : 'Open Live Tests in Student Space. Select the scheduled test, read the instructions and complete the required checks to start.';
+        if (/\b(notes?|study|studio)\b/.test(text))
+          return 'Find course notes in Learning Hub. For revision, open AI Studio, choose Notes or Practice and attach your study material.';
+        if (/\b(hello|hi|hey|help|nexusclass|snap[ -]?class|login|sign in)\b/.test(text))
+          return 'Select Open live app, then Student Space for classes and tests or Teacher Space to manage attendance and grading.';
+        return '';
+      }
+
       const history = [];
       const submitButton = chatForm.querySelector('button[type="submit"]');
       chatForm.addEventListener('submit', async event => {
@@ -1516,8 +1540,11 @@
           history.push({ question: message, answer: data.response.slice(0, 2000) });
           if (history.length > 4) history.shift();
         } catch {
-          pending.textContent = 'Nexusclass Help is temporarily unavailable. Please try again.';
-          if (!chatInput.value) chatInput.value = message;
+          const guide = savedGuide(message);
+          pending.textContent = guide
+            ? 'Saved guide · ' + guide
+            : 'Live replies are unavailable. Try again shortly or ask about attendance, Telegram alerts, live tests or notes.';
+          if (!guide && !chatInput.value) chatInput.value = message;
         } finally {
           clearTimeout(timeout);
           chatForm.removeAttribute('aria-busy');

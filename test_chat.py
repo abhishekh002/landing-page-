@@ -32,6 +32,14 @@ class ChatTest(unittest.TestCase):
         self.assertEqual(self.sdk.call_args.kwargs["api_key"], "test-only-placeholder")
         self.assertEqual(self.generate.call_args.kwargs["model"], agent.MODEL)
 
+    def test_private_help_key_takes_precedence_without_reaching_browser(self):
+        os.environ["NEXUS_HELP_API_KEY"] = "test-only-help"
+        self.assertNotIn(b"test-only-help", self.client.get("/").data)
+        result = self.send()
+        self.assertEqual(result.status_code, 200)
+        self.assertNotIn(b"test-only-help", result.data)
+        self.assertEqual(self.sdk.call_args.kwargs["api_key"], "test-only-help")
+
     def test_history_is_scoped_to_one_request(self):
         history = [{"question": "How do I join?", "answer": "Open the app."}]
         self.assertEqual(self.send("Where?", history=history).status_code, 200)
