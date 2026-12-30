@@ -733,11 +733,16 @@
     }
 
     /* Chat Widget */
-    .nx-chat-fab {
+    .nx-chat-fab,
+    .nx-chat-panel {
+      --chat-inset: max(clamp(12px, 4%, 24px), env(safe-area-inset-left), env(safe-area-inset-right));
       position: fixed;
-      right: 24px;
-      bottom: 24px;
+      inset-inline-end: var(--chat-inset);
       z-index: 50;
+    }
+
+    .nx-chat-fab {
+      bottom: calc(24px + env(safe-area-inset-bottom));
       width: 52px;
       height: 52px;
       border-radius: 999px;
@@ -750,13 +755,10 @@
     }
 
     .nx-chat-panel {
-      max-height: calc(100dvh - 100px);
-      position: fixed;
-      right: 24px;
-      bottom: 88px;
-      z-index: 50;
-      width: min(360px, calc(100vw - 32px));
-      background-color: var(--nx-card);
+      max-height: calc(100dvh - 100px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      bottom: calc(88px + env(safe-area-inset-bottom));
+      width: min(360px, calc(100% - 2 * var(--chat-inset)));
+      background-color: var(--nx-bg);
       border: 1px solid var(--nx-border-strong);
       border-radius: var(--nx-radius);
       overflow: hidden;
@@ -798,7 +800,7 @@
     .nx-chat-msg.bot {
       align-self: flex-start;
       background-color: var(--nx-card);
-      border-left: 3px solid var(--nx-violet);
+      border-inline-start: 3px solid var(--nx-violet);
       color: var(--nx-text);
     }
 
