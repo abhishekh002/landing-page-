@@ -750,6 +750,7 @@
     }
 
     .nx-chat-panel {
+      max-height: calc(100dvh - 100px);
       position: fixed;
       right: 24px;
       bottom: 88px;
@@ -784,6 +785,8 @@
     }
 
     .nx-chat-msg {
+      overflow-wrap: anywhere;
+      flex-shrink: 0;
       padding: 10px 12px;
       border-radius: 12px;
       font-size: 13px;
@@ -814,6 +817,7 @@
     }
 
     .nx-chat-input {
+      min-width: 0;
       flex: 1;
       background-color: var(--nx-input);
       border: 1px solid var(--nx-border);
@@ -1357,11 +1361,11 @@
         <span class="material-symbols-outlined" aria-hidden="true">close</span>
       </button>
     </div>
-    <div id="chatLog" class="nx-chat-log">
+    <div id="chatLog" class="nx-chat-log" role="log" aria-live="polite" aria-relevant="additions text">
       <div class="nx-chat-msg bot">Ask about attendance capture, live tests, or video guides.</div>
     </div>
     <form id="chatForm" class="nx-chat-form">
-      <input id="chatInput" type="text" class="nx-chat-input" placeholder="Type a question..." aria-label="Chat message">
+      <input id="chatInput" type="text" maxlength="1000" class="nx-chat-input" placeholder="Type a question..." aria-label="Chat message">
       <button type="submit" class="nx-btn nx-btn-primary" style="padding: 8px 14px;">Send</button>
     </form>
   </aside>
@@ -1460,49 +1464,68 @@
         msg.textContent = text;
         chatLog.appendChild(msg);
         chatLog.scrollTop = chatLog.scrollHeight;
+        return msg;
       }
 
-      if (chatToggle && chatPanel) {
-        chatToggle.addEventListener('click', function () {
-          const isOpen = chatToggle.getAttribute('aria-expanded') === 'true';
-          chatToggle.setAttribute('aria-expanded', String(!isOpen));
-          chatPanel.hidden = isOpen;
-        });
+      function setChatOpen(open) {
+        chatToggle.setAttribute('aria-expanded', String(open));
+        chatPanel.hidden = !open;
+        if (open) {
+          chatLog.scrollTop = chatLog.scrollHeight;
+          chatInput.focus();
+        } else {
+          chatToggle.focus();
+        }
       }
-      if (chatClose && chatToggle && chatPanel) {
-        chatClose.addEventListener('click', function () {
-          chatToggle.setAttribute('aria-expanded', 'false');
-          chatPanel.hidden = true;
-        });
-      }
-      if (chatForm && chatInput) {
-        chatForm.addEventListener('submit', async function (e) {
-          e.preventDefault();
-          const val = chatInput.value.trim();
-          if (!val) return;
-          appendMessage('user', val);
-          chatInput.value = '';
-          const submitButton = chatForm.querySelector('button[type="submit"]');
-          submitButton.disabled = true;
-          try {
-            const response = await fetch('/api/chat', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ message: val })
-            });
-            const data = await response.json();
-            if (!response.ok || !data.response) {
-              throw new Error(data.error || 'The assistant could not answer right now.');
-            }
-            appendMessage('bot', data.response);
-          } catch (error) {
-            appendMessage('bot', 'Sorry, the assistant is temporarily unavailable. ' + error.message);
-          } finally {
-            submitButton.disabled = false;
-            chatInput.focus();
+      chatToggle.addEventListener('click', () => setChatOpen(chatPanel.hidden));
+      chatClose.addEventListener('click', () => setChatOpen(false));
+      chatPanel.addEventListener('keydown', event => {
+        if (event.key === 'Escape') setChatOpen(false);
+      });
+
+      const history = [];
+      const submitButton = chatForm.querySelector('button[type="submit"]');
+      chatForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        const message = chatInput.value.trim();
+        if (!message || submitButton.disabled) return;
+        appendMessage('user', message);
+        chatInput.value = '';
+        chatInput.focus();
+        submitButton.disabled = true;
+        chatForm.setAttribute('aria-busy', 'true');
+        const pending = appendMessage('bot', 'Thinking…');
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 18000);
+        try {
+          const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message, history }),
+            signal: controller.signal
+          });
+          if (response.status === 429) {
+            pending.textContent = 'Chat is busy. Please try again shortly.';
+            if (!chatInput.value) chatInput.value = message;
+            return;
           }
-        });
-      }
+          if (!response.ok) throw new Error();
+          const data = await response.json();
+          if (typeof data.response !== 'string' || !data.response.trim()) throw new Error();
+          pending.textContent = data.response;
+          history.push({ question: message, answer: data.response.slice(0, 2000) });
+          if (history.length > 4) history.shift();
+        } catch {
+          pending.textContent = 'Nexusclass Help is temporarily unavailable. Please try again.';
+          if (!chatInput.value) chatInput.value = message;
+        } finally {
+          clearTimeout(timeout);
+          chatForm.removeAttribute('aria-busy');
+          submitButton.disabled = false;
+          chatLog.scrollTop = chatLog.scrollHeight;
+          if (!chatPanel.hidden && chatPanel.contains(document.activeElement)) chatInput.focus();
+        }
+      });
     })();
   </script>
 </body></html>
