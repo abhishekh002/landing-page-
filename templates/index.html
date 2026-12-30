@@ -1,7 +1,7 @@
 ﻿<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#030407">
   <title>Nexusclass - A clearer picture of every class</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -9,19 +9,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     :root {
-      --nx-bg: #FFFFFF;
-      --nx-elevated: #FAFAFA;
-      --nx-card: rgba(255, 255, 255, 0.94);
-      --nx-card-elevated: #FAFAFA;
-      --nx-input: #F4F4F5;
-      --nx-border: #E4E4E7;
-      --nx-border-strong: #D4D4D8;
-      --nx-text: #09090B;
-      --nx-muted: #52525B;
-      --nx-accent: #09090B;
-      --nx-accent-hover: #27272A;
-      --nx-accent-ink: #FFFFFF;
-      --nx-violet: #09090B;
+      color-scheme: dark;
+      --nx-bg: #030407;
+      --nx-blue: #1558C9;
+      --nx-lime: #D4FF24;
+      --nx-elevated: #141b27;
+      --nx-card: #10141c;
+      --nx-card-elevated: #161f2d;
+      --nx-input: #090c12;
+      --nx-border: #2b3342;
+      --nx-border-strong: #76859e;
+      --nx-text: #f7f9ff;
+      --nx-muted: #b8c2d3;
+      --nx-accent: var(--nx-lime);
+      --nx-accent-hover: #e1ff68;
+      --nx-accent-ink: var(--nx-bg);
+      --nx-on-blue: #fff;
       --nx-radius: 16px;
       --nx-radius-sm: 10px;
       --nx-max-w: 1140px;
@@ -45,12 +48,17 @@
       font-family: var(--nx-font-body);
       background-color: var(--nx-bg);
       background-image:
-        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(9, 9, 11, 0.04), transparent 65%),
-        radial-gradient(circle at 85% 28%, rgba(9, 9, 11, 0.02), transparent 45%);
+        radial-gradient(ellipse 80% 45% at 50% -5%, #1558c926, transparent 65%),
+        radial-gradient(circle at 85% 28%, #1558c91a, transparent 45%);
       color: var(--nx-text);
       line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+
+    :is(a, button, input):focus-visible {
+      outline: 3px solid var(--nx-lime);
+      outline-offset: 3px;
     }
 
     [hidden] {
@@ -178,7 +186,7 @@
     .nx-btn-primary:hover,
     .nx-btn-primary:focus-visible {
       background-color: var(--nx-accent-hover);
-      box-shadow: 0 8px 20px rgba(9, 9, 11, 0.16);
+      box-shadow: 0 8px 20px #d4ff2420;
       transform: translateY(-1px);
     }
 
@@ -191,8 +199,8 @@
     .nx-btn-secondary:hover,
     .nx-btn-secondary:focus-visible {
       background-color: var(--nx-card-elevated);
-      border-color: #09090B;
-      box-shadow: 0 6px 16px rgba(9, 9, 11, 0.08);
+      border-color: var(--nx-lime);
+      box-shadow: 0 6px 16px #0004;
     }
 
     .nx-hamburger {
@@ -270,7 +278,7 @@
       border: 1px solid var(--nx-border);
       border-radius: var(--nx-radius);
       padding: 24px;
-      box-shadow: 0 8px 24px rgba(9, 9, 11, 0.05);
+      box-shadow: 0 8px 24px #0003;
       transition: border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
                   background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -278,9 +286,9 @@
     }
 
     .nx-card:hover {
-      border-color: #18181B;
+      border-color: var(--nx-blue);
       background-color: var(--nx-card-elevated);
-      box-shadow: 0 14px 32px rgba(9, 9, 11, 0.09);
+      box-shadow: 0 14px 32px #0005;
       transform: translateY(-2px);
     }
 
@@ -353,8 +361,8 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--nx-text);
-      background-color: var(--nx-input);
+      color: var(--nx-on-blue);
+      background-color: var(--nx-blue);
       border: 1px solid var(--nx-border-strong);
       padding: 4px 10px;
       border-radius: 999px;
@@ -365,7 +373,7 @@
       isolation: isolate;
       overflow: hidden;
       border-radius: var(--nx-radius-sm);
-      background: var(--nx-text);
+      background: var(--nx-bg);
       color: white;
       aspect-ratio: 16 / 10;
       min-height: 184px;
@@ -438,7 +446,7 @@
     }
 
     .nx-merge-text strong {
-      color: var(--nx-text);
+      color: var(--nx-lime);
     }
 
     /* Promo Video Section */
@@ -482,9 +490,9 @@
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background-color: var(--nx-input);
+      background-color: var(--nx-blue);
       border: 1px solid var(--nx-border);
-      color: var(--nx-accent);
+      color: var(--nx-on-blue);
       display: grid;
       place-items: center;
     }
@@ -582,8 +590,8 @@
     }
 
     .nx-tab-btn[aria-selected="true"] {
-      background-color: var(--nx-accent);
-      color: var(--nx-accent-ink);
+      background-color: var(--nx-blue);
+      color: var(--nx-on-blue);
     }
 
     .nx-guides-grid {
@@ -639,9 +647,9 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background-color: var(--nx-input);
+      background-color: var(--nx-blue);
       border: 1px solid var(--nx-border);
-      color: var(--nx-accent);
+      color: var(--nx-on-blue);
       font-weight: 700;
       font-size: 13px;
       display: grid;
@@ -689,7 +697,8 @@
 
     /* Final CTA & Footer */
     .nx-cta-box {
-      background-color: var(--nx-card);
+      background-color: var(--nx-blue);
+      --nx-muted: var(--nx-on-blue);
       border: 1px solid var(--nx-border);
       border-radius: var(--nx-radius);
       padding: 48px 32px;
@@ -746,8 +755,8 @@
       width: 52px;
       height: 52px;
       border-radius: 999px;
-      background-color: var(--nx-accent);
-      color: var(--nx-accent-ink);
+      background-color: var(--nx-blue);
+      color: var(--nx-on-blue);
       border: none;
       display: grid;
       place-items: center;
@@ -800,13 +809,14 @@
     .nx-chat-msg.bot {
       align-self: flex-start;
       background-color: var(--nx-card);
-      border-inline-start: 3px solid var(--nx-violet);
+      border-inline-start: 3px solid var(--nx-lime);
       color: var(--nx-text);
     }
 
     .nx-chat-msg.user {
       align-self: flex-end;
-      background-color: var(--nx-elevated);
+      color: var(--nx-on-blue);
+      background-color: var(--nx-blue);
       border: 1px solid var(--nx-border);
       color: var(--nx-text);
     }
@@ -822,7 +832,7 @@
       min-width: 0;
       flex: 1;
       background-color: var(--nx-input);
-      border: 1px solid var(--nx-border);
+      border: 1px solid var(--nx-border-strong);
       border-radius: 10px;
       color: var(--nx-text);
       padding: 8px 12px;
@@ -906,7 +916,7 @@
       padding: 10px 16px;
       border: 1px solid rgba(255, 255, 255, 0.72);
       border-radius: 999px;
-      background: rgba(9, 9, 11, 0.82);
+      background: #030407dd;
       color: #fff;
       font: inherit;
       font-size: 14px;
@@ -916,7 +926,7 @@
 
     .nx-video-sound:hover,
     .nx-video-sound:focus-visible {
-      background: #09090b;
+      background: var(--nx-blue);
     }
   </style>
 </head>
