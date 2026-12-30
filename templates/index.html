@@ -355,14 +355,22 @@
       color: var(--nx-text);
     }
 
+    .nx-demo-status,
+    .nx-step-icon,
+    .nx-step-num,
+    .nx-tab-btn[aria-selected="true"],
+    .nx-chat-fab,
+    .nx-chat-msg.user {
+      background-color: var(--nx-blue);
+      color: var(--nx-on-blue);
+    }
+
     .nx-demo-status {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--nx-on-blue);
-      background-color: var(--nx-blue);
       border: 1px solid var(--nx-border-strong);
       padding: 4px 10px;
       border-radius: 999px;
@@ -490,9 +498,7 @@
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background-color: var(--nx-blue);
       border: 1px solid var(--nx-border);
-      color: var(--nx-on-blue);
       display: grid;
       place-items: center;
     }
@@ -589,11 +595,6 @@
       transition: background-color 150ms ease, color 150ms ease;
     }
 
-    .nx-tab-btn[aria-selected="true"] {
-      background-color: var(--nx-blue);
-      color: var(--nx-on-blue);
-    }
-
     .nx-guides-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -647,9 +648,7 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background-color: var(--nx-blue);
       border: 1px solid var(--nx-border);
-      color: var(--nx-on-blue);
       font-weight: 700;
       font-size: 13px;
       display: grid;
@@ -755,8 +754,6 @@
       width: 52px;
       height: 52px;
       border-radius: 999px;
-      background-color: var(--nx-blue);
-      color: var(--nx-on-blue);
       border: none;
       display: grid;
       place-items: center;
@@ -815,10 +812,7 @@
 
     .nx-chat-msg.user {
       align-self: flex-end;
-      color: var(--nx-on-blue);
-      background-color: var(--nx-blue);
       border: 1px solid var(--nx-border);
-      color: var(--nx-text);
     }
 
     .nx-chat-form {
